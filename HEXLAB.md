@@ -17,7 +17,14 @@ short version for anyone reading the code.
 - `hexlab/dreams.py`: the Dream Hunt schema from spec section 3.2, with validation.
   A dream missing parents (at least two), a why-now source or a kill test is invalid
   and is discarded, not repaired.
-- `tests/`: plain pytest tests for both modules.
+- `hexlab/lineage.py`: phase A1, historical lineage edges between generation 0
+  genes (same programme and weakness or class, mechanism and payload shape
+  similarity, protection beaten chains). Every edge carries the fields that
+  matched and both source report links. Run against the enriched store of
+  2026-11-30 it built 17,242 edges. Method, counts and the strongest chains
+  are in `LINEAGE.md`. Similarity edges are evidence labelled, not proven
+  descent.
+- `tests/`: plain pytest tests for all modules.
 
 Run the extraction:
 
@@ -40,6 +47,6 @@ python3 -m hexlab.extract data.csv genes.jsonl --stats
 
 ## Next phases (specced, not built)
 
-- A1: historical lineage edges between generation 0 genes.
+- A1: historical lineage edges between generation 0 genes. Built, above.
 - A2: private mutation engine (runs on the server, not here).
 - B0: Dream Hunt backtest on pre 2023 data, the honesty gate before any nightly run.
